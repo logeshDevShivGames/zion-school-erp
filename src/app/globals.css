@@ -1,0 +1,226 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+  --primary: rgba(24, 126, 192, 1);
+  --primary-from: rgba(24, 126, 192, 1);
+  --primary-to: rgba(24, 97, 165, 1);
+  --black: #000000;
+  --device: 1900px;
+  --selected: #1e40af;
+}
+
+@theme inline {
+  --color-black: var(--black);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-from: var(--primary-from);
+  --color-primary-to: var(--primary-to);
+  --color-selected: var(--selected);
+  --font-sans: var(--font-mulish);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+.grain-overlay {
+  /* border-radius: 100px; */
+  background: linear-gradient(rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.4));
+}
+
+.grain-overlay::before {
+  content: "";
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  /* background-color: rgba(0, 0, 0, 0.5); */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3Cpattern id='grain' width='100' height='100' patternUnits='userSpaceOnUse'%3E%3Ccircle cx='25' cy='25' r='1' fill='white' opacity='0.1'/%3E%3Ccircle cx='75' cy='75' r='1' fill='white' opacity='0.1'/%3E%3Ccircle cx='50' cy='10' r='0.5' fill='white' opacity='0.1'/%3E%3Ccircle cx='10' cy='60' r='0.5' fill='white' opacity='0.1'/%3E%3Ccircle cx='90' cy='40' r='0.5' fill='white' opacity='0.1'/%3E%3C/pattern%3E%3C/defs%3E%3Cmask id='circleMask'%3E%3Crect width='100' height='100' fill='black'/%3E%3Ccircle cx='50' cy='50' r='50' fill='white'/%3E%3C/mask%3E%3Cg mask='url(%23circleMask)'%3E%3Crect width='100' height='100' fill='url(%23grain)'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: repeat;
+  z-index: 1;
+  opacity: 1;
+  pointer-events: none;
+  animation: float 10s ease-in-out infinite;
+  transform-origin: center;
+  overflow: hidden;
+}
+
+@keyframes float {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+
+  33% {
+    transform: translate(31px, -30px) rotate(120deg);
+  }
+
+  66% {
+    transform: translate(-20px, 20px) rotate(240deg);
+  }
+}
+
+@media (max-height:800px) {
+  .grain-overlay::before {
+    width: 50%;
+    /* max-height: 200px; */
+  }
+
+  @keyframes float {
+    0% {
+      transform: rotate(0deg);
+    }
+
+    33% {
+      transform: rotate(120deg);
+    }
+
+    66% {
+      transform: rotate(240deg);
+    }
+  }
+}
+
+/* container */
+.animated-scrollbar {
+  overflow-y: auto;
+  scrollbar-width: thin;
+  /* Firefox fallback */
+  scrollbar-color: transparent transparent;
+  /* hide in Firefox initially */
+}
+
+/* base (hidden) */
+.animated-scrollbar::-webkit-scrollbar {
+  width: 0;
+  transition: width 300ms ease;
+}
+
+/* track */
+.animated-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* thumb: start invisible via transparent bg + translated out */
+.animated-scrollbar::-webkit-scrollbar-thumb {
+  border-radius: 10px;
+  background-color: rgba(156, 163, 175, 0);
+  /* transparent start */
+  min-height: 40px;
+  box-shadow: none;
+  transform: translateX(6px);
+  /* slide out */
+  transition: background-color 300ms ease, transform 300ms ease, box-shadow 300ms ease;
+}
+
+/* hover state: expand scrollbar and animate thumb in */
+.animated-scrollbar:hover::-webkit-scrollbar {
+  width: 8px;
+}
+
+.animated-scrollbar:hover::-webkit-scrollbar-thumb {
+  background-color: var(--primary);
+  /* fades in by animating alpha */
+  transform: translateX(0);
+  /* slides in */
+  box-shadow: 0 0 8px rgba(156, 163, 175, 0.18);
+}
+
+/* Make the thumb a bit more responsive when dragged/hovered */
+.animated-scrollbar::-webkit-scrollbar-thumb:active,
+.animated-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: var(--primary-to);
+  box-shadow: 0 0 10px rgba(156, 163, 175, 0.24);
+}
+
+/* Firefox: emulate similar behavior (no animations on pseudo, but set visible on :hover) */
+.animated-scrollbar:hover {
+  scrollbar-color: rgba(156, 163, 175, 0.6) transparent;
+}
+
+/* Optional: reduce visible gap when width=0 on some browsers */
+.animated-scrollbar:not(:hover) {
+  -webkit-overflow-scrolling: touch;
+}
+
+.recharts-pie * {
+  outline: none !important;
+}
+
+.recharts-surface {
+  outline: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  /* IE and Edge */
+  scrollbar-width: none;
+  /* Firefox */
+}
+
+button {
+  cursor: pointer;
+}
+
+select {
+  background-image: url('/icons/icon.png');
+  /* path relative to public */
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  appearance: none;
+}
+
+
+@media print {
+  @page {
+    size: A3;
+    margin: 0;
+  }
+
+  .a4-layout .print-card {
+    page-break-after: always;
+    break-after: page;
+  }
+
+
+  .a3-layout .print-card {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  body {
+    margin: 0;
+    /* Optional: remove default body margin */
+    padding: 0;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  body * {
+    visibility: hidden;
+  }
+
+  #print-area,
+  #print-area * {
+    visibility: visible;
+  }
+
+  #print-area {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: white;
+  }
+}

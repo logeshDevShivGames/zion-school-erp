@@ -1,0 +1,6 @@
+const APP_CONSTANTS = {
+  SPLASH_SCREEN_DELAY: 2000,
+  APP_NAME: "LMS",
+};
+
+export default APP_CONSTANTS;
